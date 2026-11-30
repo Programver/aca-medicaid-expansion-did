@@ -40,7 +40,11 @@ code/
   01_build_panel.py       cleans and merges all sources into the county panel
   02_descriptives_did.py  descriptives, TWFE DID, Goodman-Bacon, Callaway & Sant'Anna event studies
   03_robustness_2sls.py   2SLS / Wald-DID, alternative estimators, robustness, sensitivity
+  04_causal_forest.py     heterogeneous effects (causal forest) with out-of-sample validation
+  05_synthetic_control.py Louisiana synthetic control with placebo inference
+  06_forecasting.py       ARIMA vs gradient boosting vs LSTM forecasts of state unemployment
   did_utils.py            Callaway & Sant'Anna and Goodman-Bacon implementations
+  plot_style.py           shared chart style
 data/
   raw/                    original downloaded files (SAHIE and QCEW are re-downloaded, not stored)
   processed/
@@ -59,6 +63,9 @@ bash code/00_download_data.sh
 python code/01_build_panel.py
 python code/02_descriptives_did.py
 python code/03_robustness_2sls.py
+python code/04_causal_forest.py
+python code/05_synthetic_control.py
+python code/06_forecasting.py
 ```
 
 The processed datasets are already included, so the analysis can be run without rebuilding them.
@@ -69,6 +76,6 @@ The processed datasets are already included, so the analysis can be run without 
 - [x] Descriptive analysis
 - [x] DID and event study (TWFE, Goodman-Bacon, Callaway & Sant'Anna) — see [`output/RESULTS_step2_did.md`](output/RESULTS_step2_did.md)
 - [x] 2SLS and robustness (alternative estimators, placebo, sensitivity) — see [`output/RESULTS_step3_robustness_2sls.md`](output/RESULTS_step3_robustness_2sls.md)
-- [ ] Causal forest and synthetic control
-- [ ] Forecasting module
+- [x] Causal forest and synthetic control
+- [x] Forecasting module (ARIMA, gradient boosting, LSTM) — see [`output/RESULTS_step4_ml_synth_forecast.md`](output/RESULTS_step4_ml_synth_forecast.md)
 - [ ] Final report

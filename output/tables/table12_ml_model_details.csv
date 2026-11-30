@@ -1,0 +1,5 @@
+model,h,learning_rate,min_samples_leaf,iterations,val_rmse,epochs_run,best_epoch
+Gradient boosting,1,0.03,50.0,174.0,0.05689199151133982,,
+LSTM,1,,,,0.05665956810116768,12.0,2.0
+Gradient boosting,12,0.03,20.0,331.0,0.5142961061482367,,
+LSTM,12,,,,0.45796263217926025,15.0,5.0

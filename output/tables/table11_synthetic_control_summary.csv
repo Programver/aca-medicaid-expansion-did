@@ -1,0 +1,3 @@
+outcome,label,pre_rmspe,avg_gap_2016_2019,avg_gap_2017_2019,placebo_p_value,pysyncon_pvalue,rmspe_ratio_rank,n_units,donor_weights
+uninsured_le138,"Uninsured rate, adults 18-64 ≤138% FPL",0.5750135009543815,-10.639102696313396,-12.681752623984679,0.058823529411764705,0.0,1,17,MS 0.449; ID 0.399; TX 0.111; NE 0.041
+unemployment,Unemployment rate,0.5423711093709198,0.7423846347414806,0.5927694684806889,0.5294117647058824,0.6470588235294118,9,17,MS 0.531; SD 0.321; WY 0.106; OK 0.042
