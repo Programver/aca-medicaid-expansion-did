@@ -1,0 +1,4 @@
+type,total_weight,weighted_avg_estimate,n_comparisons
+Earlier vs Later (not yet treated),0.10823479303937937,-7.929935813294399,6.0
+Later vs Earlier (already treated),0.03806869379288684,-6.576851066396015,6.0
+Treated vs Never treated,0.8536965131677339,-8.65304333831071,4.0

@@ -38,6 +38,8 @@ Full source list, treatment coding and variable dictionary: [`data/SOURCES.md`](
 code/
   00_download_data.sh     re-downloads the two large raw datasets (SAHIE, QCEW)
   01_build_panel.py       cleans and merges all sources into the county panel
+  02_descriptives_did.py  descriptives, TWFE DID, Goodman-Bacon, Callaway & Sant'Anna event studies
+  did_utils.py            Callaway & Sant'Anna and Goodman-Bacon implementations
 data/
   raw/                    original downloaded files (SAHIE and QCEW are re-downloaded, not stored)
   processed/
@@ -45,7 +47,7 @@ data/
     county_panel.csv            all counties, 2008–2023
     state_unemployment_monthly.csv
   SOURCES.md              sources, treatment coding, variable dictionary
-output/                   figures and tables
+output/                   figures, tables and results write-ups
 ```
 
 ## Reproduce
@@ -54,6 +56,7 @@ output/                   figures and tables
 pip install -r requirements.txt
 bash code/00_download_data.sh
 python code/01_build_panel.py
+python code/02_descriptives_did.py
 ```
 
 The processed datasets are already included, so the analysis can be run without rebuilding them.
@@ -61,8 +64,8 @@ The processed datasets are already included, so the analysis can be run without 
 ## Status
 
 - [x] Data collection and panel construction
-- [ ] Descriptive analysis
-- [ ] DID and event study
+- [x] Descriptive analysis
+- [x] DID and event study (TWFE, Goodman-Bacon, Callaway & Sant'Anna) — see [`output/RESULTS_step2_did.md`](output/RESULTS_step2_did.md)
 - [ ] 2SLS and robustness
 - [ ] Causal forest and synthetic control
 - [ ] Forecasting module
