@@ -22,7 +22,7 @@ def _wide(df, y, unit, time):
 
 # ------------------------------------------------------------------ Callaway & Sant'Anna (2021)
 def cs_did(df, y, unit="county_id", time="year", cohort="treat_year", cluster="state_fips",
-           control="never", n_boot=999, seed=12345, weights=None, pretest_window=5):
+           control="never", n_boot=999, seed=12345, weights=None, pretest_window=5, covariates=None):
     """
     ATT(g,t) = E[Y_t - Y_b | G=g] - E[Y_t - Y_b | control]
       b = g-1 for post periods (t >= g); b = t-1 for pre periods ("varying" base period, CS default).
@@ -31,6 +31,11 @@ def cs_did(df, y, unit="county_id", time="year", cohort="treat_year", cluster="s
     Aggregations follow CS (2021): event-time ATT(e) averages ATT(g, g+e) across cohorts weighted by
     cohort size; the overall ATT averages all post-treatment ATT(g,t) weighted by cohort size.
     Inference: nonparametric cluster bootstrap, resampling clusters (states) with replacement.
+    covariates: optional list of time-invariant (baseline) unit covariates. If given, conditional
+      parallel trends is imposed with CS's outcome-regression ("reg") estimator: dY is regressed on the
+      covariates in the control group, and ATT(g,t) = mean over treated of [dY - X'b_control].
+    Bootstrap draws of the event-time and overall estimates are returned (same seed + same clusters
+    give identical draws across outcomes, which allows joint inference, e.g. for Wald-DID ratios).
     """
     Y = _wide(df, y, unit, time)
     meta = df.drop_duplicates(unit).set_index(unit).loc[Y.index]
@@ -41,6 +46,11 @@ def cs_did(df, y, unit="county_id", time="year", cohort="treat_year", cluster="s
     Ym = Y.to_numpy(dtype=float)
     col = {t: i for i, t in enumerate(years)}
     cohorts = sorted(c for c in np.unique(G) if c > 0 and c > years.min())
+    X = None
+    if covariates:
+        X = np.column_stack([np.ones(len(Y)), meta[covariates].to_numpy(dtype=float)])
+        if np.isnan(X).any():
+            raise ValueError("covariates contain missing values")
 
     cells = []                                     # (g, t, base, dY, treated mask, control mask)
     for g in cohorts:
@@ -58,10 +68,18 @@ def cs_did(df, y, unit="county_id", time="year", cohort="treat_year", cluster="s
                 continue
             cells.append((g, t, b, dY, tr, co))
 
+    def cell_att(uw, dY, tr, co):
+        wt, wc = uw * tr, uw * co
+        if wt.sum() <= 0 or wc.sum() <= 0:
+            return np.nan
+        if X is None:
+            return np.sum(wt * dY) / wt.sum() - np.sum(wc * dY) / wc.sum()
+        sw = np.sqrt(wc[co])
+        beta = np.linalg.lstsq(X[co] * sw[:, None], dY[co] * sw, rcond=None)[0]
+        return np.sum(wt * (dY - X @ beta)) / wt.sum()
+
     def estimate(uw):
-        att = np.array([(np.sum(uw * dY * tr) / np.sum(uw * tr) - np.sum(uw * dY * co) / np.sum(uw * co))
-                        if np.sum(uw * tr) > 0 and np.sum(uw * co) > 0 else np.nan
-                        for (_, _, _, dY, tr, co) in cells])
+        att = np.array([cell_att(uw, dY, tr, co) for (_, _, _, dY, tr, co) in cells])
         size = {g: np.sum(uw * (G == g)) for g in cohorts}
         gt = pd.DataFrame({"g": [c[0] for c in cells], "t": [c[1] for c in cells], "att": att})
         gt["e"] = gt.t - gt.g
@@ -107,6 +125,8 @@ def cs_did(df, y, unit="county_id", time="year", cohort="treat_year", cluster="s
         "gt": gt, "event": event,
         "pretrend_chi2": chi2,
         "pretrend_df": int(len(pre)),
+        "boot_event": pd.DataFrame(B_ev, columns=event.e.to_numpy()),
+        "boot_overall": B_all,
     }
     from scipy import stats
     out["pretrend_p"] = float(1 - stats.chi2.cdf(out["pretrend_chi2"], out["pretrend_df"]))
