@@ -39,6 +39,7 @@ code/
   00_download_data.sh     re-downloads the two large raw datasets (SAHIE, QCEW)
   01_build_panel.py       cleans and merges all sources into the county panel
   02_descriptives_did.py  descriptives, TWFE DID, Goodman-Bacon, Callaway & Sant'Anna event studies
+  03_robustness_2sls.py   2SLS / Wald-DID, alternative estimators, robustness, sensitivity
   did_utils.py            Callaway & Sant'Anna and Goodman-Bacon implementations
 data/
   raw/                    original downloaded files (SAHIE and QCEW are re-downloaded, not stored)
@@ -57,6 +58,7 @@ pip install -r requirements.txt
 bash code/00_download_data.sh
 python code/01_build_panel.py
 python code/02_descriptives_did.py
+python code/03_robustness_2sls.py
 ```
 
 The processed datasets are already included, so the analysis can be run without rebuilding them.
@@ -66,7 +68,7 @@ The processed datasets are already included, so the analysis can be run without 
 - [x] Data collection and panel construction
 - [x] Descriptive analysis
 - [x] DID and event study (TWFE, Goodman-Bacon, Callaway & Sant'Anna) — see [`output/RESULTS_step2_did.md`](output/RESULTS_step2_did.md)
-- [ ] 2SLS and robustness
+- [x] 2SLS and robustness (alternative estimators, placebo, sensitivity) — see [`output/RESULTS_step3_robustness_2sls.md`](output/RESULTS_step3_robustness_2sls.md)
 - [ ] Causal forest and synthetic control
 - [ ] Forecasting module
 - [ ] Final report
