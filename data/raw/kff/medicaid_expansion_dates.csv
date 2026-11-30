@@ -1,0 +1,52 @@
+state_abbr,state_fips,state_name,kff_status,implementation_date,treat_year,early_coverage_exclude,early_option_2010_2011,notes
+AL,01,Alabama,Not Adopted,,,0,0,
+AK,02,Alaska,Adopted,2015-09-01,2016,0,0,implemented after July 1 -> next year
+AZ,04,Arizona,Adopted,2014-01-01,2014,0,0,
+AR,05,Arkansas,Adopted,2014-01-01,2014,0,0,private option (premium assistance) expansion
+CA,06,California,Adopted,2014-01-01,2014,0,1,early optional expansion via LIHP 2011
+CO,08,Colorado,Adopted,2014-01-01,2014,0,0,
+CT,09,Connecticut,Adopted,2014-01-01,2014,0,1,early optional expansion 2010
+DE,10,Delaware,Adopted,2014-01-01,2014,1,0,already covered low-income adults before 2014
+DC,11,District of Columbia,Adopted,2014-01-01,2014,1,1,already covered low-income adults before 2014
+FL,12,Florida,Not Adopted,,,0,0,
+GA,13,Georgia,Not Adopted,,,0,0,
+HI,15,Hawaii,Adopted,2014-01-01,2014,0,0,
+ID,16,Idaho,Adopted,2020-01-01,2020,0,0,ballot initiative
+IL,17,Illinois,Adopted,2014-01-01,2014,0,0,
+IN,18,Indiana,Adopted,2015-02-01,2015,0,0,HIP 2.0 waiver
+IA,19,Iowa,Adopted,2014-01-01,2014,0,0,
+KS,20,Kansas,Not Adopted,,,0,0,
+KY,21,Kentucky,Adopted,2014-01-01,2014,0,0,
+LA,22,Louisiana,Adopted,2016-07-01,2016,0,0,implemented July 1 2016 (half-year exposure; 2017 coding used as robustness)
+ME,23,Maine,Adopted,2019-01-10,2019,0,0,ballot initiative
+MD,24,Maryland,Adopted,2014-01-01,2014,0,0,
+MA,25,Massachusetts,Adopted,2014-01-01,2014,1,0,already covered low-income adults before 2014 (2006 reform)
+MI,26,Michigan,Adopted,2014-04-01,2014,0,0,
+MN,27,Minnesota,Adopted,2014-01-01,2014,0,1,early optional expansion 2011
+MS,28,Mississippi,Not Adopted,,,0,0,
+MO,29,Missouri,Adopted,2021-10-01,2022,0,0,implemented after July 1 -> next year
+MT,30,Montana,Adopted,2016-01-01,2016,0,0,
+NE,31,Nebraska,Adopted,2020-10-01,2021,0,0,implemented after July 1 -> next year
+NV,32,Nevada,Adopted,2014-01-01,2014,0,0,
+NH,33,New Hampshire,Adopted,2014-08-15,2015,0,0,implemented after July 1 -> next year
+NJ,34,New Jersey,Adopted,2014-01-01,2014,0,1,early optional expansion 2011
+NM,35,New Mexico,Adopted,2014-01-01,2014,0,0,
+NY,36,New York,Adopted,2014-01-01,2014,1,0,already covered low-income adults before 2014
+NC,37,North Carolina,Adopted,2023-12-01,2024,0,0,implemented after July 1 -> next year
+ND,38,North Dakota,Adopted,2014-01-01,2014,0,0,
+OH,39,Ohio,Adopted,2014-01-01,2014,0,0,
+OK,40,Oklahoma,Adopted,2021-07-01,2021,0,0,
+OR,41,Oregon,Adopted,2014-01-01,2014,0,0,
+PA,42,Pennsylvania,Adopted,2015-01-01,2015,0,0,
+RI,44,Rhode Island,Adopted,2014-01-01,2014,0,0,
+SC,45,South Carolina,Not Adopted,,,0,0,
+SD,46,South Dakota,Adopted,2023-07-01,2023,0,0,ballot initiative
+TN,47,Tennessee,Not Adopted,,,0,0,
+TX,48,Texas,Not Adopted,,,0,0,
+UT,49,Utah,Adopted,2020-01-01,2020,0,0,ballot initiative
+VT,50,Vermont,Adopted,2014-01-01,2014,1,0,already covered low-income adults before 2014
+VA,51,Virginia,Adopted,2019-01-01,2019,0,0,
+WA,53,Washington,Adopted,2014-01-01,2014,0,1,early optional expansion 2011
+WV,54,West Virginia,Adopted,2014-01-01,2014,0,0,
+WI,55,Wisconsin,Not Adopted,,,1,0,covers adults to 100% FPL via waiver without ACA expansion
+WY,56,Wyoming,Not Adopted,,,0,0,

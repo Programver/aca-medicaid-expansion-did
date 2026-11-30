@@ -1,0 +1,9 @@
+# Large raw files: re-create with  bash code/00_download_data.sh
+data/raw/sahie/
+data/raw/qcew/
+# Python / OS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.venv/
