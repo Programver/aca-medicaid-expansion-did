@@ -1,0 +1,10 @@
+feature,label,importance
+pct_bachelors,% adults with bachelor's degree,0.4906549697986337
+uninsured_2013,"Uninsured rate ≤138% FPL, 2013",0.3602759234138551
+unemployment_2013,"Unemployment rate, 2013",0.03926929247008274
+poverty_2013,"Poverty rate, 2013",0.03631188202259181
+log_income_2013,"Log median household income, 2013",0.02637709184918079
+pct_no_hs,% adults without high school diploma,0.02013487250537543
+log_pop_2013,"Log population, 2013",0.01363978487837402
+pretrend_uninsured,"Change in uninsured rate, 2010-2013",0.011296321238131648
+rucc_2013,Rural-urban code (1 = metro ... 9 = remote),0.002039861823774825

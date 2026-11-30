@@ -1,0 +1,2 @@
+n_counties,n_treated,n_states,forest_ate,forest_ate_ci_low,forest_ate_ci_high,forest_att_treated,forest_mean_cate_controls,simple_did,simple_did_se,cate_p10,cate_p50,cate_p90,top_minus_bottom_quartile,top_minus_bottom_se,top_minus_bottom_p
+2507,1086,37,-10.991961816418316,-12.38734495839877,-9.596578674437861,-9.888095054877695,-11.835592571543659,-8.389443416281814,1.361194312090479,-15.531584537818919,-10.740770096893547,-7.073576067276307,-8.109081740513837,1.3283829629327832,1.031385719512681e-09
