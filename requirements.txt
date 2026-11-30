@@ -1,0 +1,12 @@
+pandas>=2.2
+numpy>=1.26
+openpyxl>=3.1
+xlrd>=2.0
+statsmodels>=0.14
+scikit-learn>=1.4
+pyfixest>=0.30
+differences>=0.2
+econml>=0.15
+pysyncon>=1.4
+torch>=2.2
+matplotlib>=3.8
